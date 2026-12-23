@@ -14,27 +14,29 @@ def select_language_error():
     return ("Пожалуйста попробуйте еще раз\n"
             "Please try again")
 
-def all_services_text(lang):  # removed 6. 🚕Transfer
+def all_services_text(lang):
     if lang == "english":
         text = """Write number/word, what do you want?
 
-1. 🎿Equipment sale 
-2. ⛷Instructor    
-3. 💆Massage                
-4. 💵Exchange
-5. 🪂Paragliding      
+1. ⛷Instructor
+2. 💆Massage
+3. 💵Exchange
+4. 🪂Paragliding
+5. 🚕Transfer
+6. 🎿Equipment sale
 
 Ski-lift Open/Closed 🟢🔴 
 Road status 🟢🔴
 [Check](https://t.me/ASG_Status)
 """
-    else:  # removed 4. 🚕Трансфер
+    else:
         text = """Здравствуйте, напишите цифру/слово
-1. 🎿Распродажа снаряжения
-2. ⛷Инструктор    
-3. 💆Массаж
-4. 💵Обмен валют      
-5. 🪂Полет на параплане
+1. ⛷Инструктор
+2. 💆Массаж
+3. 💵Обмен валют
+4. 🪂Полет на параплане
+5. 🚕Трансфер
+6. 🎿Распродажа снаряжения
 
 Статус подъемников 🟢🔴
 Статус авто дорог из-за снега 🟢🔴
@@ -230,19 +232,19 @@ def hire_instructor_info_text(lang):
 For beginners and those who want to improve their skills.
 
 🕘 10:00 – 12:00 🕒
-- **270₾ (100$)** 2h for 1 person
-- **400₾ (149$)** 2h for a group of 2 people
-- **500₾ (186$)** 2h for a group of 3 people
+- **300₾ (115$)** 2h for 1 person
+- **420₾ (160$)** 2h for a group of 2 people
+- **500₾ (193$)** 2h for a group of 3 people
 
 🕘 12:30 – 14:30 🕒
-- **270₾ (100$)** 2h for 1 person
-- **390₾ (146$)** 2h for a group of 2 people
-- **490₾ (183$)** 2h for a group of 3 people
+- **300₾ (115$)** 2h for 1 person
+- **420₾ (160$)** 2h for a group of 2 people
+- **490₾ (190$)** 2h for a group of 3 people
 
-🕘 15:00 – 17:00 🕒
-- **250₾ (91$)** 2h for 1 person
-- **370₾ (138$)** 2h for a group of 2 people
-- **470₾ (175$)** 2h for a group of 3 people
+🕘 14:50 – 16:50 🕒
+- **260₾ (100$)** 2h for 1 person
+- **370₾ (135$)** 2h for a group of 2 people
+- **470₾ (180$)** 2h for a group of 3 people
 """
     else:
         return """
@@ -250,19 +252,19 @@ For beginners and those who want to improve their skills.
 Для новичков и тех, кто хочет повысить свой уровень.
 
 🕘 10:00 – 12:00 🕒
-- **270₾ (100$)** 2 часа 1 человек
-- **400₾ (149$)** 2ч группа 2 человека
-- **500₾ (186$)** 2ч группа 3 человека
+- **300₾ (115$)** 2 часа 1 человек
+- **420₾ (160$)** 2ч группа 2 человека
+- **500₾ (193$)** 2ч группа 3 человека
 
 🕘 12:30 – 14:30 🕒
-- **270₾ (100$)** 2 часа 1 человек
-- **390₾ (146$)** 2ч группа 2 человека
-- **490₾ (183$)** 2ч группа 3 человека
+- **300₾ (115$)** 2 часа 1 человек
+- **420₾ (160$)** 2ч группа 2 человека
+- **490₾ (190$)** 2ч группа 3 человека
 
-🕘 15:00 – 17:00 🕒
-- **250₾ (91$)** 2 часа 1 человек
-- **370₾ (138$)** 2ч группа 2 человека
-- **470₾ (175$)** 2ч группа 3 человека
+🕘 14:50 – 16:50 🕒
+- **260₾ (100$)** 2 часа 1 человек
+- **370₾ (135$)** 2ч группа 2 человека
+- **470₾ (180$)** 2ч группа 3 человека
 """
 
 
@@ -474,7 +476,7 @@ def new_instructor_booking_text(user, dates, start_time, equipment, participants
     user_mention = utils.get_user_mention(user.user_id, user.full_name)
     username = f' | @{user.username}' if user.username else ''
     participants_type_text = get_participants_type_text(int(participants_count), participants_type)
-    price = get_instructor_booking_price(start_time, participants_type, participants_count)
+    price = get_instructor_booking_price(start_time, participants_count)
     finish_time = add_hours(start_time, 2)
 
     return (f"🆕 Заявка на инструктора\n"
@@ -501,31 +503,14 @@ def get_participants_type_text(participants_count, participants_type, lang='russ
             return f"{participants_count} взрослых" if participants_type == "adult" else f"{participants_count} детей"
 
 
-def get_instructor_booking_price(start_time, participants_type, people_count):
+def get_instructor_booking_price(start_time, people_count):
     price_list = {
-        "adult": {
-            "9:10": {1: 250, 2: 380, 3: 460},
-            "11:30": {1: 240, 2: 360, 3: 440},
-            "14:00": {1: 220, 2: 330, 3: 400},
-        },
-        "child": {
-            "10:10": {1: 250, 2: 380},
-            "12:30": {1: 250, 2: 380},
-            "15:00": {1: 240, 2: 360},
-        },
+        "10:00": {1: 300, 2: 420, 3: 500},
+        "12:30": {1: 300, 2: 420, 3: 490},
+        "14:50": {1: 260, 2: 370, 3: 470},
     }
-
-    default_text = 'Ошибка расчета цены'
-
-    if participants_type in price_list and start_time in price_list[participants_type]:
-        price = price_list[participants_type].get(start_time, {}).get(people_count, default_text)
-    else:
-        price = default_text
-
-    if price != default_text:
-        return f"{price} лари"
-
-    return default_text
+    price = price_list.get(start_time, {}).get(int(people_count))
+    return f"{price} лари" if price else 'Ошибка расчета цены'
 
 
 def add_hours(time_str, hours):

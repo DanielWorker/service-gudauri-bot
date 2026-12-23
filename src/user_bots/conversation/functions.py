@@ -104,14 +104,12 @@ class ConversationService(TGObject):
         user = self.repo.find_user(self.user_id)
 
         service_shortcuts = {
-            '1': self.handle_sale_equipment_service,
-            '2': self.handle_instructor_service,
-            '3': self.handle_massage_service,
-            '4': self.handle_exchange_service,
-            '5': self.handle_paragliding_service,
-            # '6': self.handle_transfer_service,
-
-
+            '1': self.handle_instructor_service,
+            '2': self.handle_massage_service,
+            '3': self.handle_exchange_service,
+            '4': self.handle_paragliding_service,
+            '5': self.handle_transfer_service,
+            '6': self.handle_sale_equipment_service,
         }
 
         if self.text in service_shortcuts:
@@ -126,7 +124,7 @@ class ConversationService(TGObject):
             'massage': self.handle_massage_service,
             'exchange': self.handle_exchange_service,
             'paragliding': self.handle_paragliding_service,
-            # 'transfer': self.handle_transfer_service,
+            'transfer': self.handle_transfer_service,
         }
 
         if service not in service_handlers:
